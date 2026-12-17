@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software design MCQ practice</title>
+<meta name="claude:search" content="A multiple-choice practice quiz for a software design final exam, covering design patterns, pattern comparisons, UML and GRASP, use cases and UI design, user experience design, mobile and web design, and generative AI in software engineering. Click an answer to see if it is right and why, filter by topic, and track a running score. Looks like a clean flashcard-style quiz with a bold blue score header.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1020);--ink:light-dark(#11152a,#e8ebf7);--soft:light-dark(#5a6178,#9aa2bd);--line:light-dark(#dfe3ee,#262d48);--card:light-dark(#f6f7fb,#141a30);--blue:#1240e0;--blue2:light-dark(#e7ecff,#1a2556);--ok:light-dark(#0f7a43,#4bd08a);--okbg:light-dark(#e3f6ec,#123a26);--bad:light-dark(#c2261d,#ff7a70);--badbg:light-dark(#fde8e6,#3d1715)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--blue);color:#fff}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.top{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between;padding:36px 0 26px}
+h1{font:700 clamp(30px,5vw,46px)/1.05 'Space Grotesk',sans-serif;margin:0 0 8px}
+.sub{margin:0;opacity:.85;max-width:44ch}
+.score{text-align:right}
+.big{font:700 clamp(40px,7vw,64px)/1 'Space Grotesk',sans-serif}
+.small{font-size:14px;opacity:.85}
+.bar{height:8px;background:rgba(255,255,255,.25);border-radius:8px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;background:#fff;width:0;transition:width .3s}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
+.chips button,.tools button{flex:none;font:500 14px Inter,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 16px;min-height:40px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding:18px 0 4px;align-items:center}
+.tools span{color:var(--soft);font-size:14px;margin-right:auto}
+button:focus-visible{outline:3px solid #ff9b2f;outline-offset:2px}
+ol{list-style:none;margin:0;padding:8px 0 60px}
+li.q{border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;margin:14px 0;background:var(--bg)}
+.tag{font-size:13px;color:var(--blue);font-weight:600}
+:root[data-theme=dark] .tag{color:#8aa4ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tag{color:#8aa4ff}}
+.qt{font:600 17px/1.4 Inter,sans-serif;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;font:16px/1.4 Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;min-height:44px;cursor:pointer;display:flex;gap:10px}
+.opts button b{color:var(--soft);font-weight:600}
+.opts button:hover:not(:disabled){border-color:var(--blue)}
+.opts button:disabled{cursor:default}
+.opts .right{background:var(--okbg);border-color:var(--ok)}
+.opts .wrong{background:var(--badbg);border-color:var(--bad)}
+.why{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--blue2);font-size:15px}
+.why strong.ok{color:var(--ok)}.why strong.no{color:var(--bad)}
+.empty{color:var(--soft);padding:30px 0}
+footer{color:var(--soft);font-size:14px;padding:0 0 40px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Software design MCQ practice</h1>
+        <p class="sub">Weeks 8 to 12: patterns, UML, use cases, UX, mobile and web design, and generative AI. Click an answer to check it.</p>
+      </div>
+      <div class="score"><div class="big" id="pct">0%</div><div class="small" id="cnt">0 of 0 answered</div></div>
+    </div>
+    <div class="bar"><i id="fill"></i></div>
+  </div>
+</header>
+<nav><div class="wrap"><div class="chips" id="chips"></div></div></nav>
+<main class="wrap">
+  <div class="tools">
+    <span id="info"></span>
+    <button id="wrongOnly" aria-pressed="false">Only wrong ones</button>
+    <button id="shuffle">Shuffle</button>
+    <button id="reset">Reset answers</button>
+  </div>
+  <ol id="list"></ol>
+</main>
+<footer class="wrap">Questions are based on the course outline and the Pressman Chapter 12 and 13 slides.</footer>
+<script>
+{
+const Q = [
+// [topic, question, options, correct index, explanation]
+['Patterns','Which pattern adds responsibilities to one object at runtime by wrapping it in an object with the same interface?',['Adapter','Decorator','Facade','Proxy'],1,'Decorator wraps an object, keeps its interface, and adds behavior. Decorators can be stacked.'],
+['Patterns','An object changes its behavior when its internal state changes, and each state is its own class. Which pattern is this?',['Strategy','Memento','State','Command'],2,'State moves each state\'s behavior into its own class, and the context switches between them.'],
+['Patterns','Which pattern defines a family of interchangeable algorithms so the client can pick one at runtime?',['Strategy','Template Method','Visitor','Builder'],0,'Strategy puts each algorithm behind one interface; the context holds whichever strategy it is given.'],
+['Patterns','Which pattern lets clients treat single objects and groups of objects (a tree) the same way?',['Iterator','Decorator','Facade','Composite'],3,'Composite gives leaves and containers one interface, so a Picture of shapes draws like a single shape.'],
+['Patterns','Which pattern walks through a collection without exposing how the collection is stored?',['Iterator','Visitor','Observer','Proxy'],0,'Iterator gives hasNext() and next() so the client never touches the internal list or array.'],
+['Patterns','A request is passed along a line of handlers until one of them handles it. Which pattern is this?',['Command','Chain of Responsibility','Mediator','Observer'],1,'Chain of Responsibility links handlers; each one handles the request or passes it to the next.'],
+['Patterns','Which pattern saves an object\'s internal state so it can be restored later (undo), without breaking encapsulation?',['State','Prototype','Memento','Command'],2,'Memento stores a snapshot. The originator creates and restores it; the caretaker only keeps it.'],
+['Patterns','Which pattern adds a new operation to a whole class hierarchy without changing those classes?',['Decorator','Strategy','Visitor','Adapter'],2,'Visitor puts the operation in a visitor class with one visit() method per element type.'],
+['Patterns','When one object changes, all of its dependents are notified automatically. Which pattern is this?',['Observer','Mediator','Singleton','Chain of Responsibility'],0,'Observer: the subject keeps a list of observers and calls notify() on change.'],
+['Patterns','Which pattern gives a stand-in object that controls access to another object, for example one on a remote server?',['Facade','Adapter','Proxy','Bridge'],2,'A remote proxy represents an object in another address space and hides the network calls.'],
+['Patterns','Which pattern converts the interface of an existing class into the interface a client expects?',['Facade','Adapter','Decorator','Builder'],1,'Adapter makes an incompatible class fit an expected interface without changing it.'],
+['Patterns','Which pattern gives one simple interface to a whole complicated subsystem?',['Facade','Composite','Proxy','Adapter'],0,'Facade hides many subsystem classes behind one easy entry point.'],
+['Patterns','Which pattern makes sure a class has only one instance and gives global access to it?',['Factory Method','Prototype','Singleton','Builder'],2,'Singleton: private constructor, a static instance, and a static getInstance() method.'],
+['Patterns','In a Singleton, the constructor is usually:',['public','protected','static','private'],3,'A private constructor stops other classes from calling new; they must use getInstance().'],
+['Patterns','Which pattern creates families of related objects (such as matching Windows or Mac widgets) without naming concrete classes?',['Abstract Factory','Builder','Singleton','Prototype'],0,'Abstract Factory has one create method per product in the family.'],
+['Patterns','Which pattern builds one complex object step by step and returns it at the end?',['Abstract Factory','Builder','Composite','Command'],1,'Builder adds parts in steps and returns the product with getResult(); a Director can run the steps.'],
+['Patterns','Which pattern wraps a request as an object so it can be queued, logged or undone?',['Command','Strategy','Memento','Interpreter'],0,'Command turns an action into an object with execute() (and often undo()).'],
+['Patterns','Which pattern represents a grammar and evaluates sentences in that language, such as alarm rules?',['Visitor','Composite','Interpreter','State'],2,'Interpreter builds a class per grammar rule and evaluates expressions like "HR over 120 AND SpO2 under 90".'],
+['Patterns','Visitor relies on which technique so the right visit() method runs for each element type?',['Single inheritance','Double dispatch','Lazy loading','Reflection'],1,'element.accept(v) calls v.visit(this): two calls pick the method by both visitor and element type.'],
+['Patterns','In the drawing app question, Circle and Box are which part of the Composite pattern?',['Composite','Client','Leaf','Iterator'],2,'Circle and Box have no children, so they are leaves. Picture is the composite.'],
+['Patterns','In the patient monitoring design, which pattern lets the doctor\'s app use hospital data as if it were local?',['Remote Proxy','Facade','Adapter','Observer'],0,'The remote proxy has the same interface as the real monitor and forwards calls over the network.'],
+
+['Pattern pairs','What is the main difference between Memento and State?',['Memento changes behavior; State saves snapshots','Memento saves a snapshot to restore later; State changes behavior as the state changes','Both only store data','State is creational; Memento is structural'],1,'Memento is about storing state. State is about acting differently in each state.'],
+['Pattern pairs','How does Abstract Factory differ from Builder?',['Abstract Factory makes one object in many steps','Builder creates families of related objects','Abstract Factory returns each product right away from one call; Builder assembles one product step by step and returns it at the end','There is no difference'],2,'Abstract Factory: families, one call each. Builder: one complex product, many steps.'],
+['Pattern pairs','Strategy and State look almost the same in UML. What usually separates them?',['State is creational','In Strategy the client usually picks the algorithm; in State the object switches states itself','Strategy needs double dispatch','State cannot use interfaces'],1,'Strategies do not know about each other. States usually know which state comes next.'],
+['Pattern pairs','Decorator and Proxy both wrap an object with the same interface. What is the difference?',['Decorator adds behavior; Proxy controls access to the object','Proxy adds behavior; Decorator controls access','Only Proxy can be stacked','Decorator works over a network'],0,'Same shape, different intent: Decorator adds features, Proxy guards or stands in for the real object.'],
+['Pattern pairs','Adapter versus Facade: which statement is right?',['Both simplify a subsystem','Adapter makes one interface match another expected one; Facade gives one simple interface to many classes','Facade changes the interface a client expects','Adapter is a creational pattern'],1,'Adapter is about compatibility; Facade is about simplicity.'],
+['Pattern pairs','You need to compute the total tax over a cart that holds many different item types in a tree. Strategy or Visitor?',['Strategy','Visitor','Neither','Both equally'],1,'One operation over many element types in a structure is Visitor\'s exclusive use.'],
+['Pattern pairs','You need to let the user switch between car, walking and bike routes. Strategy or Visitor?',['Visitor','Strategy','Memento','Builder'],1,'One context swapping one algorithm at runtime is Strategy\'s exclusive use.'],
+['Pattern pairs','In Visitor, what is hard to do?',['Add a new operation','Add a new element class, because every visitor must get a new visit() method','Add a new visitor','Traverse the structure'],1,'New operations are easy (a new visitor). New element types force changes to every visitor.'],
+['Pattern pairs','Adding a scrollbar to one window at runtime: Decorator or Visitor?',['Visitor','Decorator','Builder','State'],1,'Adding a feature to a single object on the fly is Decorator\'s exclusive use.'],
+['Pattern pairs','Controller and Observer are similar because both:',['Create objects','Decouple the user interface from the business logic','Store snapshots','Build trees'],1,'Both separate the UI from the domain. Controller handles input; Observer pushes updates to views.'],
+
+['UML & GRASP','A solid line with a hollow triangle arrowhead means:',['Dependency','Aggregation','Inheritance (generalization)','Realization'],2,'Hollow triangle on a solid line: the subclass "is a" superclass.'],
+['UML & GRASP','A dashed line with a hollow triangle arrowhead means:',['A class implements an interface (realization)','Composition','Inheritance','Association'],0,'Dashed with a hollow triangle: realization, for example Circle implements Shape.'],
+['UML & GRASP','A filled (black) diamond on the whole side means:',['Aggregation','Composition: the part cannot live without the whole','Dependency','Generalization'],1,'Composition is strong ownership; delete the whole and the parts go too.'],
+['UML & GRASP','A hollow diamond on the whole side means:',['Composition','Realization','Aggregation: the part can exist on its own','Dependency'],2,'Aggregation is a weak has-a; a player can exist without the team.'],
+['UML & GRASP','A dashed arrow from class A to class B means:',['A inherits from B','A depends on (uses) B temporarily','A contains B','A implements B'],1,'Dependency: A uses B, for example as a parameter or local variable.'],
+['UML & GRASP','The multiplicity 1..* means:',['Exactly one','Zero or one','One or more','Zero or more'],2,'1..* is at least one, no upper limit.'],
+['UML & GRASP','What is the GRASP Controller?',['The view that draws the screen','The first object beyond the UI that receives and coordinates a system operation','A database table','A test class'],1,'The UI forwards events to the controller, which delegates the work to domain objects.'],
+['UML & GRASP','In MVC (Pressman), which part manages access to the model and the view and coordinates data flow between them?',['Model','View','Controller','Router'],2,'The controller coordinates; the model holds content and logic; the view presents it.'],
+['UML & GRASP','In MVC, which part holds the application-specific content and processing logic?',['View','Model','Controller','Browser'],1,'The model contains content objects, access to external data, and app-specific processing.'],
+
+['Use cases & UI','In an expanded use case, TUCBW stands for:',['The user can begin work','This use case begins with','The use case behavior workflow','Then update, check, browse, write'],1,'TUCBW marks the actor action that starts the use case; TUCEW marks how it ends.'],
+['Use cases & UI','In the two-column expanded use case format, the right column holds:',['Actor actions','System responses','Alternative flows','Preconditions'],1,'Left column: actor input and action. Right column: system response.'],
+['Use cases & UI','An alternative flow labelled 6a is:',['The sixth use case','A different way to handle step 6 when something goes wrong or differs','Step 6 of the main flow','An error in the diagram'],1,'The number says which step it branches from; the letter counts the alternatives.'],
+['Use cases & UI','A complete alternative flow says:',['Only the error code','What went wrong, what the system shows, and where the flow goes next','Who wrote the use case','The database schema'],1,'For example: "4a. No books found: the system shows a message and goes back to step 3."'],
+['Use cases & UI','When deriving a UI design from an expanded use case, each screen usually comes from:',['Each actor action','Each "system shows" response step','Each class in the domain model','Each alternative flow'],1,'Every step where the system displays something is a screen to design.'],
+['Use cases & UI','A postcondition describes:',['What must be true before the use case starts','What is true after the use case ends successfully','The first actor step','The screen layout'],1,'Example: "The loan is saved and the book is marked as checked out."'],
+['Use cases & UI','Which is the right order of UI design steps?',['Prototype, identify screens, draw layouts, evaluate','Identify screens, draw layouts, specify navigation, prototype, evaluate','Evaluate, prototype, draw layouts','Draw layouts, write code, identify screens'],1,'Find the screens, sketch them, connect them, build a prototype, then test it with users.'],
+
+['UX design (Ch 12)','What are the five UX design elements, from bottom to top?',['Scope, Strategy, Skeleton, Structure, Surface','Strategy, Scope, Structure, Skeleton, Surface','Surface, Skeleton, Structure, Scope, Strategy','Structure, Strategy, Scope, Surface, Skeleton'],1,'Strategy (needs and goals) to Scope (requirements) to Structure to Skeleton to Surface (visual design).'],
+['UX design (Ch 12)','Which UX element is made of information design, interface design and navigation design?',['Strategy','Scope','Skeleton','Surface'],2,'Pressman: the Skeleton has three components: information, interface and navigation design.'],
+['UX design (Ch 12)','Which UX element presents the visual design, the look of the finished product?',['Surface','Structure','Scope','Strategy'],0,'Surface is what users see.'],
+['UX design (Ch 12)','Which UX element consists of interaction design and information architecture?',['Skeleton','Structure','Scope','Surface'],1,'Structure covers how the system reacts to user actions and how content is organized.'],
+['UX design (Ch 12)','"Allow user interaction to be interruptible and undoable" belongs to which golden rule?',['Reduce the user\'s memory load','Make the interface consistent','Place the user in control','Hide all errors'],2,'Golden rule 1, place the user in control, also includes flexible interaction and hiding technical internals.'],
+['UX design (Ch 12)','"Establish meaningful defaults" belongs to which golden rule?',['Place the user in control','Reduce the user\'s memory load','Make the interface consistent','Validate the interface'],1,'Golden rule 2 also includes intuitive shortcuts, real-world metaphors and progressive disclosure.'],
+['UX design (Ch 12)','"Maintain consistency across a family of applications" belongs to which golden rule?',['Make the interface consistent','Reduce the user\'s memory load','Place the user in control','Latency reduction'],0,'Golden rule 3 also says: do not change past interactive models without a compelling reason.'],
+['UX design (Ch 12)','Which UI design model is "the user\'s mental image of what the interface is"?',['User model','Design model','Mental model (system perception)','Implementation model'],2,'The four models: user, design, mental (system perception) and implementation.'],
+['UX design (Ch 12)','Which UI design model is "a profile of all end users of the system"?',['User model','Implementation model','Design model','Task model'],0,'The design model is then a design realization of the user model.'],
+['UX design (Ch 12)','UX analysis means understanding the people, the tasks, the content, and the:',['Budget','Environment where the tasks are done','Database','Programming language'],1,'People, tasks, content and environment are the four things to understand.'],
+['UX design (Ch 12)','In a cognitive walkthrough, stakeholders:',['Read the source code','Take on a persona\'s role and work through a scenario using a prototype','Run load tests','Vote on colors'],1,'It is how persona scenarios are validated and accepted.'],
+['UX design (Ch 12)','What is the order of the Google 5-day UX design sprint?',['Sketch, Understand, Decide, Validate, Prototype','Understand, Sketch, Decide, Prototype, Validate','Decide, Prototype, Sketch, Understand, Validate','Understand, Prototype, Sketch, Decide, Validate'],1,'Understand the users, sketch ideas, vote to decide, build a prototype, then validate with users.'],
+['UX design (Ch 12)','In a customer journey map, "identify gaps" means finding:',['Missing database columns','Points of friction or pain, such as poor transitions between phases','Unused source files','Missing team members'],1,'After that you implement the findings: assign people to fix the pain points.'],
+['UX design (Ch 12)','Which usability guideline means letting the user keep working while a slow operation finishes?',['Latency reduction','Track state','Focus','Readability'],0,'Use multitasking so the user can carry on as if the operation were already done.'],
+['UX design (Ch 12)','A good error message should:',['Use technical codes only','Blame the user so they learn','Give constructive recovery advice and never blame the user','Appear without any visual or audio cue'],2,'It should also use words the user understands and state negative consequences.'],
+['UX design (Ch 12)','Accessibility is the degree to which:',['The app loads quickly','People with special needs can perceive, understand, navigate and interact with the product','The app runs on many platforms','Users can customize colors'],1,'Accessibility is part of usability engineering and is considered during design.'],
+['UX design (Ch 12)','During early design reviews, the number of actions, tasks and system states in the design model indicates:',['The memory load on users','The cost of hardware','The number of developers needed','The download size'],0,'More states and actions mean more for the user to remember.'],
+
+['Mobile & web (Ch 13)','What is the order of the mobile development life cycle?',['Design, Inception, Development, Deployment, Stabilization','Inception, Design, Development, Stabilization, Deployment','Inception, Development, Design, Deployment, Stabilization','Development, Design, Inception, Stabilization, Deployment'],1,'Scope first, then mockups, then code and tests, then prototypes are stabilized, then the app store.'],
+['Mobile & web (Ch 13)','During stabilization, prototypes go in which order?',['Beta, alpha, feasibility, release candidate','Feasibility, alpha (minimum viable product), beta, release candidate','Alpha, beta, feasibility, release candidate','Release candidate, beta, alpha, feasibility'],1,'Feasibility has one logic path; the release candidate has all required functionality.'],
+['Mobile & web (Ch 13)','The "kitchen sink" mobile design mistake is:',['Too many features and widgets on the screen','Slow loading','Wordy menus','Nonstandard gestures'],0,'Keep the app focused; extra features clutter a small screen.'],
+['Mobile & web (Ch 13)','"Help-and-FAQ-itis" means:',['Having no help at all','Trying to fix a poorly designed UI by adding online help','Translating the help pages','Putting help on every screen as a best practice'],1,'Help does not repair a confusing interface; redesign it.'],
+['Mobile & web (Ch 13)','In the web design pyramid, which layer is at the top, closest to the user?',['Component design','Architecture design','Interface design','Content design'],2,'From bottom (technology) to top (user): component, architecture, navigation, content, aesthetic, interface.'],
+['Mobile & web (Ch 13)','In the web design pyramid, which layer is at the bottom, closest to the technology?',['Aesthetic design','Component design','Navigation design','Interface design'],1,'Component design sits at the base of the pyramid.'],
+['Mobile & web (Ch 13)','A navigation semantic unit (NSU) is:',['A single hyperlink','A set of information and navigation structures that together fulfill a subset of related user requirements','A web server','A CSS class'],1,'Navigation design starts from user hierarchies and use cases, then builds NSUs.'],
+['Mobile & web (Ch 13)','Which mobile UI design model describes the constraints imposed by each platform?',['Presentation model','Task model','Platform model','User model'],2,'Presentation model: the UI\'s appearance. Task model: the tasks users perform.'],
+['Mobile & web (Ch 13)','Why use low-fidelity paper prototypes in mobile design?',['They replace testing','They are a cheap way to assess usability before any programming','They are required by app stores','They test battery life'],1,'Cards or sticky notes, similar in size to the device, can be tried in many contexts.'],
+['Mobile & web (Ch 13)','Which is a Pressman mobility design best practice?',['Use many short screens instead of scrolling','Long scrolling forms beat multiple screens on mobile devices','Hide advanced features completely','Make icons clever even if unclear'],1,'Other practices: design for context of use, use clear and consistent labels, support personalization.'],
+['Mobile & web (Ch 13)','Which cloud layer provides virtual computing resources such as storage, processing and network?',['Software as a service','Platform as a service','Infrastructure as a service','Function as a service'],2,'IaaS gives raw resources; PaaS gives a development platform; SaaS gives hosted applications.'],
+['Mobile & web (Ch 13)','Context-aware apps should prefer:',['Continuous streams of high-level data','Event-based communication','Manual user input only','No sensors at all'],1,'Events are easier to manage than continuous streams, and sensor data is noisy.'],
+['Mobile & web (Ch 13)','A Pressman aesthetic design guideline is:',['Fill every bit of white space','Organize layout elements from top-left to bottom-right','Extend the page with long horizontal scrolling','Ignore screen resolution'],1,'Also: do not fear white space, emphasize content, and group navigation, content and function.'],
+['Mobile & web (Ch 13)','Compared with a web app, a native mobile app usually:',['Runs only inside a browser and needs no install','Is installed from an app store and can use device hardware such as the camera and GPS','Cannot work offline','Has no app store review'],1,'Web apps run in a browser with no install; mobile apps are installed and reviewed by the store.'],
+['Mobile & web (Ch 13)','Which is a mobile technical consideration listed by Pressman?',['Unlimited battery','Power management','A single hardware platform','Long development cycles'],1,'Others: many platforms, short cycles, security and privacy, storage limits, testing complexity.'],
+
+['Generative AI','A large language model (LLM) produces text by:',['Looking up answers in a fixed database','Predicting the next token from patterns learned in its training data','Running the code it writes','Copying the top web search result'],1,'It generates likely continuations, which is why it can sound right while being wrong.'],
+['Generative AI','In generative AI, a "hallucination" is:',['A slow response','Output that sounds confident but is false or made up','A visual bug in the UI','A refused request'],1,'Always check facts, APIs and citations an LLM gives you.'],
+['Generative AI','Which is a sensible use of generative AI in the SDLC?',['Shipping generated code to production without review','Drafting code, tests or documentation that a developer then reviews and tests','Replacing all requirements analysis','Removing code review'],1,'AI speeds up drafts; humans stay responsible for checking them.'],
+['Generative AI','Pasting a company\'s private source code into a public AI tool mainly risks:',['Faster compiles','Leaking confidential data and intellectual property','Better test coverage','Smaller binaries'],1,'Follow the company\'s policy on which tools and data are allowed.'],
+['Generative AI','"Prompt engineering" means:',['Building the LLM from scratch','Writing and refining the input to an AI model to get better output','Optimizing GPU hardware','Testing the user interface'],1,'Clear context, constraints and examples usually give better results.'],
+['Generative AI','Who is responsible for AI-generated code that goes into a product?',['The AI vendor','Nobody','The developers and team who accept and ship it','The end users'],2,'Generated code must meet the same review, testing and licensing standards as any code.']
+];
+
+const KEY = 'mcq-answers';
+let st = {ans:{}, topic:'All', wrongOnly:false, order:null};
+const load = d => { if (d && d.ans) st = Object.assign(st, d); else { try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.ans) st.ans = s.ans; } catch (e) {} } };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ans: st.ans})); } catch (e) {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const topics = ['All', ...new Set(Q.map(q => q[0]))];
+const $ = id => document.getElementById(id);
+
+function score() {
+  const ids = Object.keys(st.ans);
+  const right = ids.filter(i => Q[i] && st.ans[i] === Q[i][3]).length;
+  $('pct').textContent = ids.length ? Math.round(right / ids.length * 100) + '%' : '0%';
+  $('cnt').textContent = right + ' right · ' + ids.length + ' of ' + Q.length + ' answered';
+  $('fill').style.width = (ids.length / Q.length * 100) + '%';
+}
+
+function chips() {
+  $('chips').innerHTML = topics.map(t => {
+    const n = t === 'All' ? Q.length : Q.filter(q => q[0] === t).length;
+    return `<button data-t="${esc(t)}" aria-pressed="${t === st.topic}">${esc(t)} (${n})</button>`;
+  }).join('');
+}
+
+function render() {
+  chips();
+  const order = st.order || Q.map((_, i) => i);
+  const shown = order.filter(i => (st.topic === 'All' || Q[i][0] === st.topic) && (!st.wrongOnly || (i in st.ans && st.ans[i] !== Q[i][3])));
+  $('info').textContent = shown.length + ' question' + (shown.length === 1 ? '' : 's');
+  $('wrongOnly').setAttribute('aria-pressed', st.wrongOnly);
+  $('wrongOnly').textContent = st.wrongOnly ? 'Show all' : 'Only wrong ones';
+  $('list').innerHTML = shown.length ? shown.map((i, n) => {
+    const [t, q, o, a, e] = Q[i];
+    const picked = st.ans[i];
+    const done = picked !== undefined;
+    const opts = o.map((x, k) => {
+      const cls = done ? (k === a ? 'right' : (k === picked ? 'wrong' : '')) : '';
+      return `<button class="${cls}" data-q="${i}" data-k="${k}" ${done ? 'disabled' : ''}><b>${'ABCD'[k]}</b><span>${esc(x)}</span></button>`;
+    }).join('');
+    const why = done ? `<p class="why"><strong class="${picked === a ? 'ok' : 'no'}">${picked === a ? 'Correct.' : 'Not quite. The answer is ' + 'ABCD'[a] + '.'}</strong> ${esc(e)}</p>` : '';
+    return `<li class="q"><div class="tag">${n + 1}. ${esc(t)}</div><p class="qt">${esc(q)}</p><div class="opts">${opts}</div>${why}</li>`;
+  }).join('') : '<li class="empty">No questions here. Answer some first, or pick another topic.</li>';
+  score();
+}
+
+document.addEventListener('click', ev => {
+  const c = ev.target.closest('#chips button');
+  if (c) { st.topic = c.dataset.t; render(); return; }
+  const b = ev.target.closest('.opts button');
+  if (b && !b.disabled) { st.ans[b.dataset.q] = +b.dataset.k; save(); render(); }
+});
+$('wrongOnly').addEventListener('click', () => { st.wrongOnly = !st.wrongOnly; render(); });
+$('shuffle').addEventListener('click', () => {
+  const a = Q.map((_, i) => i);
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  st.order = a; render();
+});
+$('reset').addEventListener('click', () => { st.ans = {}; st.wrongOnly = false; save(); render(); });
+
+window.claude?.hot?.snapshot?.(() => st);
+const start = d => { load(d); render(); };
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? null);
+}
+</script>
+</body>
+</html>
