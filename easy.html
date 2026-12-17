@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Easy exam guide</title>
+<meta name="claude:search" content="A short, easy study guide for a software design final, with one section per topic: UX design, mobile and web design, UML and Singleton/Facade, State/Adapter/Composite, generative AI and LLMs, and the four exam question types. Each section is a few must-know bullets and tiny code snippets, with a checkbox to tick it off. It looks like an engineering datasheet with a cobalt header and white cards.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e8ebf5);--mute:light-dark(#4a5068,#a3abc6);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#cfd6f0,#26304f);--co:#1240e0;--coi:light-dark(#1240e0,#8aa2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:18px;margin-top:1em}
+p{margin:0 0 .7em;max-width:70ch}a{color:var(--coi)}
+ul{padding-left:1.2em;margin:.2em 0 .7em}li{margin:.25em 0}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1100px;margin:0 auto}
+.top{background:var(--co);color:#fff}.top p{color:#dfe6ff;font-size:17px}
+.zone{background:var(--zone)}
+.list{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:18px}
+.list label{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:10px 12px;min-height:44px;cursor:pointer}
+.list a{color:#fff;font-weight:600}
+input[type=checkbox]{width:22px;height:22px;accent-color:#ffb703;flex:none}
+.prog{margin-top:14px;font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1100px;margin:0 auto;padding:6px max(5vw,16px)}
+nav a{padding:10px 12px;border-radius:6px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--zone)}
+.scroll,pre{overflow-x:auto}.scroll a{flex:none}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h3{margin-top:0}
+.tl{font-size:14px;color:var(--mute);font-weight:600;margin-bottom:4px}
+pre{background:var(--zone);border:1px solid var(--line);border-radius:8px;padding:12px;font:14px/1.45 ui-monospace,Consolas,monospace;margin:.4em 0 .8em}
+.zone pre{background:var(--bg)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:14px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--zone);font-family:"Space Grotesk",sans-serif}
+.zone th{background:var(--bg)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:.4em 0 .8em}
+.big{font-size:18px;font-weight:600;border-left:4px solid var(--co);padding-left:12px;margin:0 0 14px;max-width:70ch}
+.done{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:600;min-height:44px;cursor:pointer}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+
+<header class="band top"><div class="in">
+<h1>Easy exam guide</h1>
+<p>One short section for each topic in your screenshots. Read the bold line at the top of each section first: if you only remember those, you can still answer something. Tick a section off when you're done.</p>
+<div class="list">
+ <label><input type="checkbox" id="c1"><a href="#exam">The 4 exam questions</a></label>
+ <label><input type="checkbox" id="c2"><a href="#ux">UX design (golden rules, personas…)</a></label>
+ <label><input type="checkbox" id="c3"><a href="#mobile">Design for mobile and web</a></label>
+ <label><input type="checkbox" id="c4"><a href="#w10">UML, Singleton, Facade</a></label>
+ <label><input type="checkbox" id="c5"><a href="#w11">State, Adapter, Composite</a></label>
+ <label><input type="checkbox" id="c6"><a href="#w12">Generative AI and LLMs</a></label>
+</div>
+<div class="prog" id="prog">0 of 6 done</div>
+</div></header>
+
+<nav><div class="scroll"><a href="#exam">Exam questions</a><a href="#ux">UX design</a><a href="#mobile">Mobile &amp; web</a><a href="#w10">UML, Singleton, Facade</a><a href="#w11">State, Adapter, Composite</a><a href="#w12">AI &amp; LLMs</a></div></nav>
+
+<section class="band" id="exam"><div class="in">
+<h2>The 4 exam questions</h2>
+<p class="big">Every question has a fixed recipe. Learn the recipe, then fill in the blanks.</p>
+<div class="grid">
+ <div class="card"><div class="tl">Question 1 · use cases</div><h3>Use case + UI design</h3><ul><li>Header: name, actor, <b>precondition</b> (true before), <b>postcondition</b> (true after).</li><li>Two columns: <b>user does</b> | <b>system shows</b>.</li><li>Start "TUCBW user clicks…", end "TUCEW user sees…".</li><li>UI design: each "system shows" line is a screen → sketch it → draw arrows between screens → prototype → test with users.</li><li>Mention the 3 golden rules.</li></ul></div>
+ <div class="card"><div class="tl">Question 2 · compare patterns</div><h3>Similar / different / exclusive</h3><ul><li><b>Similar:</b> same family, both decouple, both easy to extend.</li><li><b>Different:</b> what each one is for.</li><li><b>Exclusive:</b> one example each, and <b>why the other doesn't fit</b>.</li></ul><p><b>Decorator</b> wraps one object · <b>Visitor</b> adds operations to many types.<br><b>Memento</b> is a saved snapshot · <b>State</b> is behavior that changes.<br><b>Abstract Factory</b> makes a matching family · <b>Builder</b> makes one thing in steps.<br><b>Strategy</b> is a swappable method · <b>Visitor</b> is one operation across many types.</p></div>
+ <div class="card"><div class="tl">Question 3 · code</div><h3>Controller + Iterator + Composite</h3><ul><li><code>Shape</code> interface with <code>draw()</code>; <code>Circle</code> and <code>Box</code> implement it (the <b>leaves</b>).</li><li><code>Picture</code> holds a list of shapes and loops through them with an <b>iterator</b> in <code>draw()</code> (the <b>composite</b>).</li><li><code>Controller</code>: button click sets the mode; mouse click adds a shape and calls <code>repaint()</code>.</li></ul><p><a href="full.html#code">Full code in the big guide</a></p></div>
+ <div class="card"><div class="tl">Question 4 · system design</div><h3>Patient monitor</h3><ul><li>Write 4 sentences about the system.</li><li>Events → <b>Controller</b></li><li>Many screens update → <b>Observer</b></li><li>Nurse → doctor → ER → <b>Chain of Responsibility</b></li><li>Configurable alarm rules → <b>Interpreter</b></li><li>Other computers → <b>Proxy</b>; one log → <b>Singleton</b></li><li>For each: name + class + why. Then draw boxes and arrows.</li></ul></div>
+</div>
+<label class="done"><input type="checkbox" data-for="c1">I've done this section</label>
+</div></section>
+
+<section class="band zone" id="ux"><div class="in">
+<h2>UX design</h2>
+<p class="big">UX design makes the software easy, pleasant and accessible: understand the users, design, test with them, repeat.</p>
+<div class="grid">
+ <div class="card"><h3>3 golden rules</h3><ul><li><b>Put the user in control:</b> undo, cancel, no forced steps.</li><li><b>Reduce memory load:</b> defaults, shortcuts, show info only when needed.</li><li><b>Be consistent:</b> same buttons, same places, same words.</li></ul></div>
+ <div class="card"><h3>Personas</h3><p>A <b>persona</b> is a made-up but realistic user, for example "Elizabeth, 38, teacher, not great with tech, wants a home security layout".</p><ul><li>Steps: collect user data → write the personas → write scenarios (how the persona uses the app) → stakeholders accept them through a <b>cognitive walkthrough</b> (acting as the persona on a prototype).</li></ul></div>
+ <div class="card"><h3>Iterative design process</h3><p><b>User research → design → build</b>, then back to research. Repeat.</p><ul><li>Google 5-day sprint: <b>Understand, Sketch, Decide, Prototype, Validate</b>.</li><li>Evaluation cycle: build prototype → users try it → designer studies the feedback → fix → next prototype.</li></ul></div>
+ <div class="card"><h3>Evaluation criteria</h3><ul><li>A longer, more complex spec means more for users to learn.</li><li>More tasks and actions per task means slower to use.</li><li>More actions, tasks and states means more to remember.</li><li>Interface style, help and error handling show how complex it is and whether users will accept it.</li></ul></div>
+ <div class="card"><h3>Usability</h3><p>Easy to <b>learn</b>, easy to <b>use</b>, easy to <b>remember</b>. Can be measured and tested.</p><p>Key guidelines: consistency, communication (show status), efficiency, learnability, readability, focus, visible navigation, latency reduction (don't make users wait).</p></div>
+ <div class="card"><h3>Accessibility</h3><p>Lets people with special needs perceive, understand, navigate and interact with the product.</p><ul><li>Readable text, screen-reader support, keyboard navigation</li><li>Consistent response time and built-in help</li><li>Error messages in plain language, with a fix and no blame</li><li>Clear menu labels; internationalization (other languages)</li></ul></div>
+</div>
+<p style="margin-top:12px"><b>Also good to know:</b> the 5 UX elements are strategy, scope, structure, skeleton and surface. The 4 UI models are user, design, mental and implementation. Analysis looks at people, tasks, content and environment.</p>
+<label class="done"><input type="checkbox" data-for="c2">I've done this section</label>
+</div></section>
+
+<section class="band" id="mobile"><div class="in">
+<h2>Design for mobile and web</h2>
+<p class="big">Mobile is hard because of many devices, small screens, battery, weak signal and short deadlines, so keep it simple, fast and consistent.</p>
+<div class="grid">
+ <div class="card"><h3>Mobile development life cycle</h3><ul><li><b>Inception:</b> goals and scope</li><li><b>Design:</b> mockups and paper prototypes for each screen size</li><li><b>Development:</b> code and test</li><li><b>Stabilization:</b> feasibility → alpha (MVP) → beta → release candidate</li><li><b>Deployment:</b> app store review, then release</li></ul></div>
+ <div class="card"><h3>Best practices</h3><ul><li>Know your audience</li><li>Design for where and how it's used (context)</li><li>Use the platform's own controls and conventions</li><li>Clear, consistent labels; icons people understand</li><li>Long scrolling forms beat many small screens</li></ul><h3>Mistakes to avoid</h3><p>Kitchen sink (too many features) · inconsistency · overdesigning · slowness · too much text · nonstandard controls · fixing a bad UI with help pages</p></div>
+ <div class="card"><h3>Web design development</h3><p>The <b>web design pyramid</b>, bottom to top: component → architecture → navigation → content → aesthetic → interface.</p><p><b>MVC:</b> the <b>model</b> holds the data and logic, the <b>view</b> shows it, and the <b>controller</b> sits between them.</p><p>Aesthetic tips: use white space, put content first, lay out top-left to bottom-right, consider screen size.</p></div>
+</div>
+<h3>Web app vs mobile app</h3>
+<div class="tw"><table>
+<thead><tr><th></th><th>Web app</th><th>Mobile (native) app</th></tr></thead>
+<tbody>
+<tr><td><b>Runs in</b></td><td>A browser</td><td>Installed on the phone</td></tr>
+<tr><td><b>Install</b></td><td>None, just a URL</td><td>From an app store, after review</td></tr>
+<tr><td><b>Platforms</b></td><td>One codebase for all</td><td>Often separate iOS and Android builds</td></tr>
+<tr><td><b>Device features</b></td><td>Limited (camera, GPS partly)</td><td>Full: camera, GPS, sensors, push notifications</td></tr>
+<tr><td><b>Offline</b></td><td>Usually needs internet</td><td>Can work offline</td></tr>
+<tr><td><b>Speed</b></td><td>Slower</td><td>Faster, smoother</td></tr>
+<tr><td><b>Updates</b></td><td>Instant, on the server</td><td>The user downloads an update</td></tr>
+<tr><td><b>Cost</b></td><td>Cheaper and faster to build</td><td>More expensive</td></tr>
+</tbody></table></div>
+<p>A <b>hybrid</b> app or <b>PWA</b> (progressive web app) sits in between: web technology that feels like an app.</p>
+<label class="done"><input type="checkbox" data-for="c3">I've done this section</label>
+</div></section>
+
+<section class="band zone" id="w10"><div class="in">
+<h2>UML, Singleton and Facade</h2>
+<p class="big">A design pattern is a proven solution to a common design problem. The families are creational (making objects), structural (connecting them) and behavioral (how they talk).</p>
+<div class="grid">
+ <div class="card"><h3>UML class diagram</h3><p>A box with 3 parts: <b>name</b>, <b>attributes</b>, <b>methods</b>. <code>+</code> public, <code>-</code> private, <code>#</code> protected.</p><ul><li>Solid line + hollow triangle = <b>inherits</b></li><li>Dashed line + hollow triangle = <b>implements an interface</b></li><li>Plain line = <b>association</b> (uses / knows about)</li><li>Hollow diamond ◇ = <b>aggregation</b> (the part can live alone)</li><li>Filled diamond ◆ = <b>composition</b> (the part dies with the whole)</li><li>Dashed arrow = <b>dependency</b></li><li>Numbers such as 1, *, 0..1 = <b>multiplicity</b></li></ul></div>
+ <div class="card"><h3>Singleton</h3><p><b>Purpose:</b> only <b>one instance</b>, with global access. Examples: a logger, settings, a database connection.</p><p><b>Structure:</b> private constructor + private static instance + public static <code>getInstance()</code>.</p>
+<pre>class Logger {
+  private static Logger instance;
+  private Logger() {}
+  public static Logger getInstance() {
+    if (instance == null) instance = new Logger();
+    return instance;
+  }
+}</pre><p>Downsides: it's global state, harder to test, and needs care with threads.</p></div>
+ <div class="card"><h3>Facade</h3><p><b>Purpose:</b> one <b>simple interface</b> in front of a complicated subsystem, like a hotel front desk.</p><p><b>Structure:</b> Client → Facade → many subsystem classes.</p>
+<pre>class HomeTheaterFacade {
+  private TV tv; private Sound sound; private Lights lights;
+  void watchMovie() {
+    lights.dim(); tv.on(); sound.setVolume(10);
+  }
+}</pre><p>Benefits: the client is simpler and less coupled, and the subsystem can change behind the facade.</p></div>
+</div>
+<label class="done"><input type="checkbox" data-for="c4">I've done this section</label>
+</div></section>
+
+<section class="band" id="w11"><div class="in">
+<h2>State, Adapter and Composite</h2>
+<p class="big">State: behavior changes with status. Adapter: make an interface fit. Composite: groups are treated like single items.</p>
+<div class="grid">
+ <div class="card"><h3>State</h3><p><b>Purpose:</b> an object changes its behavior when its state changes, like a vending machine or traffic light. It replaces big if/switch blocks.</p><p><b>Structure:</b> Context → State interface → ConcreteStates. <b>The states switch themselves.</b></p>
+<pre>interface State { void press(Machine m); }
+class NoCoin implements State {
+  public void press(Machine m) { say("Insert coin"); }
+}
+class HasCoin implements State {
+  public void press(Machine m) {
+    say("Snack!"); m.setState(new NoCoin());
+  }
+}</pre></div>
+ <div class="card"><h3>Adapter</h3><p><b>Purpose:</b> convert one interface into the one the client expects, like a travel plug. Used with old or third-party code.</p><p><b>Structure:</b> Client → Target interface ← Adapter → Adaptee.</p>
+<pre>interface Payment { void pay(double amt); }
+class PayPalAdapter implements Payment {
+  private PayPalApi api = new PayPalApi();
+  public void pay(double amt) {
+    api.sendMoney(amt);   // translate the call
+  }
+}</pre></div>
+ <div class="card"><h3>Composite</h3><p><b>Purpose:</b> a tree of part-whole objects. A single item and a group are used the same way, like folders inside folders or shapes inside a picture.</p><p><b>Structure:</b> Component ← Leaf, Component ← Composite (holds a list of Components).</p>
+<pre>interface Shape { void draw(); }
+class Circle implements Shape { public void draw(){...} }
+class Picture implements Shape {
+  List&lt;Shape&gt; kids = new ArrayList&lt;&gt;();
+  void add(Shape s) { kids.add(s); }
+  public void draw() { for (Shape s : kids) s.draw(); }
+}</pre></div>
+</div>
+<p style="margin-top:12px"><b>Don't mix these up:</b> Adapter <i>converts</i> one interface; Facade <i>simplifies</i> many classes. State switches itself; with Strategy, the client picks.</p>
+<label class="done"><input type="checkbox" data-for="c5">I've done this section</label>
+</div></section>
+
+<section class="band zone" id="w12"><div class="in">
+<h2>Generative AI and LLMs in software development</h2>
+<p class="big">AI helps at every stage of building software, but a human must still check, test and own the result.</p>
+<div class="grid">
+ <div class="card"><h3>What they are</h3><p><b>Generative AI</b> creates new content: text, code, images.</p><p>An <b>LLM</b> (large language model) is trained on huge amounts of text and predicts the next word, or <b>token</b>. Examples: GPT, Claude, Gemini.</p><ul><li>You talk to it with a <b>prompt</b>. Clear, specific prompts with context and examples give better results. That skill is <b>prompt engineering</b>.</li><li>It can only take in a limited amount of text at once, its <b>context window</b>.</li></ul></div>
+ <div class="card"><h3>AI in each SDLC phase</h3><ul><li><b>Requirements:</b> draft user stories, summarize interviews</li><li><b>Design:</b> suggest architectures, patterns, UML</li><li><b>Coding:</b> generate, complete, explain and refactor code</li><li><b>Testing:</b> write test cases and test data, find bugs</li><li><b>Deployment and maintenance:</b> docs, code reviews, updating legacy code</li></ul></div>
+ <div class="card"><h3>Benefits</h3><ul><li>Faster development, more productivity</li><li>Less boring repetitive work</li><li>Helps beginners learn</li><li>Better documentation and more tests</li></ul><h3>Risks</h3><ul><li><b>Hallucinations:</b> confident but wrong answers</li><li>Security holes in generated code</li><li>Bias, privacy (company data in prompts), copyright</li><li>Developers relying on it too much and losing skills</li></ul></div>
+</div>
+<label class="done"><input type="checkbox" data-for="c6">I've done this section</label>
+</div></section>
+
+<script>
+{
+const ids=["c1","c2","c3","c4","c5","c6"];
+let saved={};
+try{saved=JSON.parse(localStorage.getItem("easy-guide-done")||"{}")}catch(e){}
+const boxes=i=>document.querySelectorAll("#"+i+',[data-for="'+i+'"]');
+function sync(){
+ let n=0;
+ ids.forEach(i=>{boxes(i).forEach(b=>b.checked=!!saved[i]);if(saved[i])n++});
+ document.getElementById("prog").textContent=n+" of 6 done"+(n===6?". You're ready.":"");
+}
+ids.forEach(i=>boxes(i).forEach(b=>b.addEventListener("change",()=>{saved[i]=b.checked;try{localStorage.setItem("easy-guide-done",JSON.stringify(saved))}catch(e){}sync()})));
+sync();
+}
+</script>
+</body>
+</html>

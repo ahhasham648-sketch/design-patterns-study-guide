@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design patterns exam guide</title>
+<meta name="claude:search" content="A study guide for a software design final covering UML class diagram notation, GoF and GRASP design patterns, pattern-pair comparisons, expanded use cases, UI/UX design and mobile design. Each pattern has its intent, participants, uses and an example, and the page ends with flip-card self-test questions. It reads like an engineering datasheet: a cobalt title strip, white panels and a clickable map of the patterns.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e8ebf5);--mute:light-dark(#4a5068,#a3abc6);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#cfd6f0,#26304f);--co:#1240e0;--coi:light-dark(#1240e0,#8aa2ff);--hi:light-dark(#fff3b0,#3a3410)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:600}
+h3{font-size:21px;font-weight:600}
+h4{font-size:17px;font-weight:600;margin-top:1em}
+p{margin:0 0 .8em;max-width:70ch}
+a{color:var(--coi)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.top{background:var(--co);color:#fff}
+.top p{color:#dfe6ff;font-size:17px}
+.zone{background:var(--zone)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:6px max(5vw,16px)}
+nav a{padding:10px 12px;border-radius:6px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--zone)}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:14px}
+pre{background:var(--zone);border:1px solid var(--line);padding:14px;border-radius:8px;line-height:1.45}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:18px}
+.zone .card{background:var(--bg)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--zone);color:var(--coi);margin:0 4px 6px 0}
+.tag.x{background:var(--co);color:#fff}
+dl{margin:0}dt{font-weight:600;font-size:14px;color:var(--mute);margin-top:8px}dd{margin:2px 0 0}
+ul,ol{padding-left:1.2em;margin:.2em 0 .8em}li{margin:.2em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-family:"Space Grotesk",sans-serif;font-weight:600;background:var(--zone)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:0 0 1em}
+mark{background:var(--hi);color:inherit;padding:0 2px}
+/* hero */
+.hero{display:grid;gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.qmap{display:grid;gap:10px}
+.qmap div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:10px 14px}
+.qmap b{font-family:"Space Grotesk",sans-serif}
+.pmap{background:#fff;color:#0b0d12;border-radius:12px;padding:16px;display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pmap h4{margin:0 0 8px;font-size:15px}
+.pmap a{display:block;text-decoration:none;color:#0b0d12;border:1.5px solid #1240e0;border-radius:6px;padding:7px 9px;margin-bottom:6px;font-size:14px;font-weight:500}
+.pmap a.x{background:#1240e0;color:#fff}
+.pmap a:hover,.pmap a:focus-visible{outline:3px solid #ffb703;outline-offset:1px}
+.pmap .grasp{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-top:1px solid #cfd6f0;padding-top:10px}
+.pmap .grasp a{margin:0}
+.key{grid-column:1/-1;font-size:13px;color:#4a5068;margin:0}
+@media(max-width:520px){.pmap{grid-template-columns:minmax(0,1fr)}}
+/* uml */
+.uml{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.uml .card{display:grid;gap:6px}
+.uml svg{width:100%;height:44px}
+/* flash */
+.fc{max-width:760px;margin:0 auto}
+.face{min-height:220px;border:2px solid var(--co);border-radius:14px;padding:24px;display:flex;flex-direction:column;justify-content:center;background:var(--bg);cursor:pointer}
+.face .lbl{font-size:13px;color:var(--mute);font-weight:600}
+.face .t{font-size:clamp(18px,2.4vw,22px);font-family:"Space Grotesk",sans-serif;font-weight:500;margin-top:6px}
+.face.back{background:var(--zone)}
+.face.back .t{font-family:Inter,sans-serif;font-size:17px;white-space:pre-line}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--co);background:var(--bg);color:var(--coi);cursor:pointer}
+button.p{background:var(--co);color:#fff}
+button:focus-visible,.face:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;flex:1 1 140px}
+.bar i{display:block;height:100%;background:var(--co);width:0}
+.steps{display:grid;gap:8px;counter-reset:s;padding:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start;margin:0}
+.steps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--co);color:#fff;display:grid;place-items:center;font-weight:700;font-family:"Space Grotesk",sans-serif}
+.copy{float:right;min-height:36px;font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top">
+<div class="in hero">
+ <div>
+  <h1>Design patterns exam guide</h1>
+  <p>Learn these four kinds of question and you can answer any version of them. Each one maps to a section below.</p>
+  <div class="qmap">
+   <div><b>Expanded use case + UI design</b><br>Write the two-column use case, then go through the UI design steps. <a href="#usecase" style="color:#fff">Use cases</a> · <a href="#ux" style="color:#fff">UX design</a></div>
+   <div><b>Compare two patterns</b><br>Similarities, differences, and one situation where only each one fits. <a href="#pairs" style="color:#fff">Pattern pairs</a></div>
+   <div><b>Implement patterns in code</b><br>Controller, Iterator and Composite in a GUI drawing app. <a href="#code" style="color:#fff">Code template</a></div>
+   <div><b>Design a system with patterns</b><br>Describe the system, name each pattern with where and why, and draw the class diagram. <a href="#system" style="color:#fff">System design</a></div>
+  </div>
+ </div>
+ <div class="pmap" aria-label="Map of design patterns by category">
+  <div><h4>Creational</h4>
+   <a class="x" href="#p-singleton">Singleton</a><a class="x" href="#p-abstractfactory">Abstract Factory</a><a class="x" href="#p-builder">Builder</a></div>
+  <div><h4>Structural</h4>
+   <a class="x" href="#p-composite">Composite</a><a class="x" href="#p-facade">Facade</a><a class="x" href="#p-adapter">Adapter</a><a class="x" href="#p-decorator">Decorator</a><a href="#p-proxy">Proxy</a></div>
+  <div><h4>Behavioral</h4>
+   <a class="x" href="#p-state">State</a><a class="x" href="#p-strategy">Strategy</a><a class="x" href="#p-visitor">Visitor</a><a class="x" href="#p-memento">Memento</a><a class="x" href="#p-iterator">Iterator</a><a class="x" href="#p-observer">Observer</a><a href="#p-chain">Chain of Resp.</a><a href="#p-command">Command</a><a href="#p-interpreter">Interpreter</a></div>
+  <div class="grasp"><h4 style="margin:0 6px 0 0">GRASP / architecture</h4><a class="x" href="#p-controller">Controller</a><a href="#mvc">MVC</a></div>
+  <p class="key">Filled = named in your exam or course outline. Outlined = appears in the sample answers (good for the system-design question).</p>
+ </div>
+</div>
+</header>
+
+<nav><div class="scroll">
+<a href="#uml">UML notation</a><a href="#basics">Pattern basics</a><a href="#patterns">Pattern cards</a><a href="#pairs">Pattern pairs</a><a href="#usecase">Use cases</a><a href="#ux">UX design</a><a href="#mobile">Mobile &amp; web</a><a href="#code">Code template</a><a href="#system">System design</a><a href="#quiz">Self-test</a>
+</div></nav>
+
+<section class="band" id="uml"><div class="in">
+<h2>UML class diagrams: six arrows to know cold</h2>
+<p>A class box has three parts: the <b>name</b>, the <b>attributes</b> (<code>- name: String</code>) and the <b>operations</b> (<code>+ checkTemp(): void</code>). Visibility is <code>+</code> public, <code>-</code> private, <code>#</code> protected, <code>~</code> package. <i>Italic</i> names or «interface» mark abstract classes and interfaces.</p>
+<div class="uml">
+ <div class="card"><svg viewBox="0 0 240 44"><line x1="10" y1="22" x2="222" y2="22" stroke="currentColor" stroke-width="2"/><polygon points="222,12 238,22 222,32" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Inheritance (generalization)</b><span>Solid line, hollow triangle at the parent. "Circle <i>is a</i> Shape."</span></div>
+ <div class="card"><svg viewBox="0 0 240 44"><line x1="10" y1="22" x2="222" y2="22" stroke="currentColor" stroke-width="2" stroke-dasharray="7 5"/><polygon points="222,12 238,22 222,32" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Realization (implements)</b><span>Dashed line, hollow triangle at the interface. "Controller implements ActionListener."</span></div>
+ <div class="card"><svg viewBox="0 0 240 44"><line x1="10" y1="22" x2="236" y2="22" stroke="currentColor" stroke-width="2"/><polyline points="224,13 238,22 224,31" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Association</b><span>Solid line, optional open arrow for direction. One class holds a reference to another. Label the role and multiplicity (1, *, 0..1).</span></div>
+ <div class="card"><svg viewBox="0 0 240 44"><polygon points="4,22 18,13 32,22 18,31" fill="none" stroke="currentColor" stroke-width="2"/><line x1="32" y1="22" x2="236" y2="22" stroke="currentColor" stroke-width="2"/></svg><b>Aggregation</b><span>Hollow diamond at the whole. The parts can live on their own: Department ◇— Professor.</span></div>
+ <div class="card"><svg viewBox="0 0 240 44"><polygon points="4,22 18,13 32,22 18,31" fill="currentColor" stroke="currentColor" stroke-width="2"/><line x1="32" y1="22" x2="236" y2="22" stroke="currentColor" stroke-width="2"/></svg><b>Composition</b><span>Filled diamond at the whole. The parts die with the whole: House ◆— Room.</span></div>
+ <div class="card"><svg viewBox="0 0 240 44"><line x1="10" y1="22" x2="236" y2="22" stroke="currentColor" stroke-width="2" stroke-dasharray="7 5"/><polyline points="224,13 238,22 224,31" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Dependency</b><span>Dashed open arrow. The class uses the other one briefly, for example as a parameter or a created object («uses», «create»).</span></div>
+</div>
+<p style="margin-top:14px"><b>Reading the Question 4 sample diagram:</b> Timer ◇— Controller means Timer is aggregated into the controller. Handler has a <code>successor</code> link back to itself, which is the Chain of Responsibility. <code>Patient ▷ Observable</code> and <code>NurseStation ⇢▷ Observer</code> are the Observer pattern. «via remote proxy» marks a Proxy.</p>
+</div></section>
+
+<section class="band zone" id="basics"><div class="in">
+<h2>What a design pattern is, and the families</h2>
+<div class="grid">
+ <div class="card"><h3>Definition</h3><p>A design pattern is a proven, reusable solution to a recurring design problem in a given context. It is described by its <b>name</b>, <b>problem</b>, <b>solution</b> (participants and their collaborations) and <b>consequences</b>.</p><p>Benefits: a shared vocabulary, reuse of expert designs, low coupling, high cohesion, and designs that are easier to change.</p></div>
+ <div class="card"><h3>GoF families</h3><dl><dt>Creational</dt><dd>How objects are created: Singleton, Abstract Factory, Builder, Factory Method, Prototype.</dd><dt>Structural</dt><dd>How classes and objects are composed: Adapter, Facade, Composite, Decorator, Proxy, Bridge, Flyweight.</dd><dt>Behavioral</dt><dd>How objects communicate and share responsibility: State, Strategy, Observer, Iterator, Visitor, Memento, Command, Chain of Responsibility, Interpreter, Mediator, Template Method.</dd></dl></div>
+ <div class="card"><h3>GRASP vs GoF</h3><p><b>GRASP</b> patterns (Controller, Expert, Creator, Low Coupling, High Cohesion) are general principles for <i>assigning responsibilities</i> to classes.</p><p><b>GoF</b> patterns are <i>situation-specific</i> solutions. The sample answer uses this exact point: "Controller is a GRASP pattern, Observer is a situation-specific GoF behavioral pattern."</p></div>
+</div>
+</div></section>
+
+<section class="band" id="patterns"><div class="in">
+<h2>Pattern cards</h2>
+<p>For each pattern, memorise the <b>intent</b> (one sentence), the <b>participants</b> (you need them to draw the diagram), and <b>one example</b>.</p>
+<div class="grid" id="pcards"></div>
+</div></section>
+
+<section class="band zone" id="pairs"><div class="in">
+<h2>Pattern pairs: how to answer a "compare" question</h2>
+<ol class="steps">
+ <li><div><b>Similarities</b> (3–4 points): same family? Both decouple something? Both use delegation or polymorphism? Both follow open-closed, low coupling and high cohesion?</div></li>
+ <li><div><b>Differences</b> (2–3 rows side by side): intent, structure, and when the decision is made (run time or design time).</div></li>
+ <li><div><b>Exclusive applications</b>: one situation for each pattern. Say <i>how</i> it is applied and <i>why the other doesn't fit</i>. That last part is the one students lose marks on.</div></li>
+</ol>
+<div class="tw" style="margin-top:16px"><table class="stack">
+<thead><tr><th>Pair</th><th>Similar because</th><th>Key difference</th><th>Only A fits</th><th>Only B fits</th></tr></thead>
+<tbody id="ptable"></tbody></table></div>
+</div></section>
+
+<section class="band" id="usecase"><div class="in">
+<h2>Expanded use cases: the two-column format</h2>
+<div class="grid">
+ <div class="card"><h3>Header fields</h3><dl><dt>Use case</dt><dd>A verb phrase, such as "Checkout Books"</dd><dt>Actors</dt><dd>Primary (starts it) and secondary</dd><dt>Type</dt><dd>Primary, secondary or optional; essential or real</dd><dt>Precondition</dt><dd>Must be true before it starts ("Patron has logged in")</dd><dt>Postcondition</dt><dd>Is true when it ends ("Loan recorded, book status = checked out")</dd></dl></div>
+ <div class="card"><h3>Writing rules</h3><ul><li>Step 1 starts with <b>TUCBW</b> ("This use case begins when") and an actor action.</li><li>Actor action and system response alternate, numbered 1, 2, 3…</li><li>Each system response is something the actor can <i>see</i>, usually a page or message.</li><li>The last step is <b>TUCEW</b> ("This use case ends when") and the actor sees the result.</li><li>Add <b>alternative flows</b> (4a, 5a…) for errors and choices.</li><li>Describe what happens, not how the system does it internally.</li></ul></div>
+ <div class="card"><h3>UI design steps (from the use case)</h3><ol><li>Identify the major displays: each system response is a screen.</li><li>Draw a layout for each display.</li><li>Specify the interaction behavior with a state diagram of the screens.</li><li>Build a prototype.</li><li>Evaluate it with users and iterate.</li></ol><p>Then apply the <a href="#ux">golden rules and usability guidelines</a> in your own words.</p></div>
+</div>
+<h3 style="margin-top:20px">Worked example: Checkout Books</h3>
+<div class="tw"><table>
+<thead><tr><th>Actor input and action</th><th>System response</th></tr></thead>
+<tbody>
+<tr><td>1. TUCBW the patron clicks <b>Checkout Books</b>.</td><td>2. The system shows the Search page.</td></tr>
+<tr><td>3. The patron enters a title, author or ISBN and clicks Search.</td><td>4. The system shows the results with their availability.</td></tr>
+<tr><td>5. The patron selects books and clicks Checkout.</td><td>6. The system shows a summary: books, due dates and mailing address.</td></tr>
+<tr><td>7. The patron confirms the address and clicks Confirm.</td><td>8. The system records the loans, creates the mailing order, and shows a confirmation with a tracking number.</td></tr>
+<tr><td>9. TUCEW the patron sees the confirmation.</td><td></td></tr>
+</tbody></table></div>
+<p><b>Return Books</b> follows the same shape: My Books list → select → Return Summary (late fees, library address) → Confirm → Print Label. Alternative flows: no books on loan; a late fee is due.</p>
+</div></section>
+
+<section class="band zone" id="ux"><div class="in">
+<h2>UX design (Pressman Chapter 12)</h2>
+<div class="grid">
+ <div class="card"><h3>Five UX elements, bottom to top</h3><ol><li><b>Strategy</b>: user needs and business goals</li><li><b>Scope</b>: functional and content requirements</li><li><b>Structure</b>: interaction design and information architecture</li><li><b>Skeleton</b>: information, interface and navigation design</li><li><b>Surface</b>: visual design</li></ol></div>
+ <div class="card"><h3>Three golden rules</h3><dl><dt>1. Place the user in control</dt><dd>Flexible, interruptible and undoable interaction; hide technical internals; direct manipulation; shortcuts for experts.</dd><dt>2. Reduce the user's memory load</dt><dd>Meaningful defaults, intuitive shortcuts, real-world metaphors, progressive disclosure.</dd><dt>3. Make the interface consistent</dt><dd>Give the current task a meaningful context; keep consistency across a family of apps; don't break the expectations users already have.</dd></dl></div>
+ <div class="card"><h3>Four UI design models</h3><dl><dt>User model</dt><dd>A profile of the end users</dd><dt>Design model</dt><dd>The design that realizes the user model</dd><dt>Mental model</dt><dd>The user's own picture of the interface</dd><dt>Implementation model</dt><dd>The look and feel, plus its syntax and semantics</dd></dl><p>The designer's job is to reconcile all four.</p></div>
+ <div class="card"><h3>Analysis: understand four things</h3><p><b>People</b> (the users), <b>tasks</b>, <b>content</b> and <b>environment</b>.</p><h4>Task analysis asks</h4><ul><li>What work will the user do, and in what circumstances?</li><li>What tasks and subtasks are there?</li><li>Which domain objects does the user work with?</li><li>What is the workflow, and what is the task hierarchy?</li></ul></div>
+ <div class="card"><h3>Personas and journey maps</h3><p><b>Persona</b> steps: collect data → describe personas → develop scenarios → stakeholders accept them, often through a <i>cognitive walkthrough</i> where they play the persona on a prototype.</p><p><b>Customer journey map</b>: gather stakeholders → research → build the model of touchpoints → refine → identify gaps and pain points → implement fixes.</p></div>
+ <div class="card"><h3>Iterative process</h3><p>User research → design → build, then back to research.</p><p><b>Google 5-day sprint</b>: Understand → Sketch → Decide → Prototype → Validate.</p><p><b>Evaluation cycle</b>: build prototype 1 → the user evaluates it → the designer studies the feedback → modify → prototype N.</p></div>
+ <div class="card"><h3>Evaluation criteria</h3><ul><li>The length and complexity of the specification shows how much users must learn.</li><li>The number of tasks and actions per task shows interaction time and efficiency.</li><li>The number of actions, tasks and states shows memory load.</li><li>Interface style, help and error handling show complexity and user acceptance.</li></ul></div>
+ <div class="card"><h3>Usability guidelines</h3><p>Anticipation · Communication · Consistency · Controlled autonomy · Efficiency · Flexibility · Focus · Human interface objects · Latency reduction · Learnability · Metaphors · Readability · Track state · Visible navigation</p></div>
+ <div class="card"><h3>Accessibility guidelines</h3><ul><li>Accessibility for users with special needs</li><li>Response time: keep length and variability consistent</li><li>Help facilities inside the interface</li><li>Error messages in plain language, with a recovery hint and a visual or audible cue, never blaming the user</li><li>Clear menu and command labels</li><li>Internationalization</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="mobile"><div class="in">
+<h2>Design for mobility and the web (Chapter 13)</h2>
+<div class="grid">
+ <div class="card"><h3>Mobile development life cycle</h3><ol><li><b>Inception</b>: goals and scope of the first increment</li><li><b>Design</b>: mockups and paper prototypes for each screen size</li><li><b>Development</b>: code, test cases, usability tests</li><li><b>Stabilization</b>: feasibility, alpha (MVP), beta, then release candidate</li><li><b>Deployment</b>: app store review and release</li></ol></div>
+ <div class="card"><h3>Technical considerations</h3><p>Many platforms, frameworks and app stores; short development cycles; small screens and sensors; context; power; security and privacy; limited computing and storage; dependence on external services; hard to test.</p><h4>Mobile UI models</h4><p><b>Platform</b> (constraints of each platform), <b>presentation</b> (appearance), <b>task</b> (the user's tasks).</p></div>
+ <div class="card"><h3>Mobile design mistakes</h3><p>Kitchen sink · Inconsistency · Overdesigning · Lack of speed · Verbiage · Nonstandard interaction · Help-and-FAQ-itis</p><h4>Design approaches</h4><p>Usage scenarios (context variables) · Ethnographic observation · Low-fidelity paper prototypes</p></div>
+ <div class="card"><h3>Web design pyramid, bottom to top</h3><p>Component → Architecture → Navigation → Content → Aesthetic → Interface. Technology is at the base and the user is at the top.</p><h4>Navigation semantic unit (NSU)</h4><p>A set of information and navigation structures that together meet a subset of related user requirements.</p></div>
+ <div class="card" id="mvc"><h3>MVC architecture</h3><dl><dt>Model</dt><dd>Content objects, access to external data, and app-specific processing</dd><dt>View</dt><dd>Interface functions and the presentation of content</dd><dt>Controller</dt><dd>Manages access to the model and the view and coordinates data between them</dd></dl><p>The view writes to the controller, the controller updates the model, and the model fills the view. Observer is a simplified MVC; Controller is a special application of it.</p></div>
+ <div class="card"><h3>Quality and best practices</h3><p>Web quality has five parts: usability, functionality, reliability, efficiency and maintainability. Mobile adds security, availability, scalability, time to market and content quality.</p><p><b>Best practices:</b> know the audience, design for the context of use, use the platform to your advantage, use clear and consistent labels, and prefer long scrolling forms over many screens.</p></div>
+</div>
+</div></section>
+
+<section class="band zone" id="code"><div class="in">
+<h2>Code template: Controller + Iterator + Composite</h2>
+<p>Memorise this skeleton. For any "buttons + drawing area" question you only change the shape classes. In your answer, label which class plays which role.</p>
+<div class="grid" style="margin-bottom:14px">
+ <div class="card"><b>Composite</b><br><code>Shape</code> is the component, <code>Circle</code> and <code>Box</code> are leaves, and <code>Picture</code> is the composite with <code>add()</code>. <code>draw()</code> on the picture draws every child.</div>
+ <div class="card"><b>Iterator</b><br><code>Picture</code> implements <code>Iterable</code>, and <code>draw()</code> loops with <code>hasNext()</code> and <code>next()</code>. The client never sees the list inside.</div>
+ <div class="card"><b>Controller</b><br>One class handles button clicks (<code>ActionListener</code>) and mouse clicks (<code>MouseAdapter</code>), then updates the model and calls <code>repaint()</code>.</div>
+</div>
+<button class="copy" id="cp">Copy</button>
+<pre id="src">interface Shape { void draw(Graphics g); }                       // Composite: component
+
+class Circle implements Shape {                                  // leaf
+  int x, y; Circle(int x, int y){ this.x = x; this.y = y; }
+  public void draw(Graphics g){ g.drawOval(x-25, y-25, 50, 50); }
+}
+class Box implements Shape {                                     // leaf
+  int x, y; Box(int x, int y){ this.x = x; this.y = y; }
+  public void draw(Graphics g){ g.drawRect(x-25, y-25, 50, 50); }
+}
+class Picture implements Shape, Iterable&lt;Shape&gt; {               // composite
+  private List&lt;Shape&gt; kids = new ArrayList&lt;&gt;();
+  void add(Shape s){ kids.add(s); }
+  public Iterator&lt;Shape&gt; iterator(){ return kids.iterator(); }   // Iterator
+  public void draw(Graphics g){
+    Iterator&lt;Shape&gt; it = iterator();
+    while (it.hasNext()) it.next().draw(g);
+  }
+}
+class DrawingPanel extends JPanel {                              // view
+  Picture pic; DrawingPanel(Picture p){ pic = p; }
+  protected void paintComponent(Graphics g){ super.paintComponent(g); pic.draw(g); }
+}
+class Controller extends MouseAdapter implements ActionListener { // Controller
+  Picture pic; DrawingPanel panel; String mode;
+  Controller(Picture p, DrawingPanel d){ pic = p; panel = d; }
+  public void actionPerformed(ActionEvent e){ mode = e.getActionCommand(); }
+  public void mouseClicked(MouseEvent e){
+    if (mode == null) return;
+    pic.add(mode.equals("Circle") ? new Circle(e.getX(), e.getY())
+                                  : new Box(e.getX(), e.getY()));
+    panel.repaint();
+  }
+}
+// main: JFrame + two JButtons ("Circle", "Box") with addActionListener(controller)
+//       + panel.addMouseListener(controller)</pre>
+</div></section>
+
+<section class="band" id="system"><div class="in">
+<h2>System design: a recipe that works for any system</h2>
+<ol class="steps">
+ <li><div><b>Describe the system</b> in 4–6 sentences: who uses it, what data it handles, what happens step by step, and what makes it interesting (alerts, remote displays, rules).</div></li>
+ <li><div><b>List the patterns in a table</b> with three columns: pattern, where it is used (class names), and why.</div></li>
+ <li><div><b>Draw the class diagram</b> with the correct UML arrows. Mark each pattern on the diagram with a note, like the yellow note in the sample.</div></li>
+ <li><div><b>Walk through one scenario</b> in 3–4 steps that show the patterns working together.</div></li>
+</ol>
+<h3 style="margin-top:18px">Which patterns fit which needs</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>If the system needs…</th><th>Use</th><th>Example in a patient monitor</th></tr></thead>
+<tbody>
+<tr><td>Something to handle GUI or timer events</td><td>Controller</td><td>EquipmentController.actionPerformed()</td></tr>
+<tr><td>Many displays updated when data changes</td><td>Observer</td><td>Patient notifies the nurse station and the doctor app</td></tr>
+<tr><td>Escalation through levels</td><td>Chain of Responsibility</td><td>Bedside alarm → nurse → doctor → ER team</td></tr>
+<tr><td>Rules that can be configured</td><td>Interpreter</td><td>"HR &gt; 120 AND BP &lt; 90"</td></tr>
+<tr><td>Access to an object on another machine</td><td>Proxy (remote)</td><td>RemotePatientProxy</td></tr>
+<tr><td>Exactly one shared object</td><td>Singleton</td><td>AlarmLog, DatabaseConnection</td></tr>
+<tr><td>A simple front door to a complex subsystem</td><td>Facade</td><td>MonitoringFacade for the GUI</td></tr>
+<tr><td>Behavior that depends on a status</td><td>State</td><td>Patient: Stable / Warning / Critical</td></tr>
+<tr><td>Plugging in an old or third-party API</td><td>Adapter</td><td>A legacy ECG device adapter</td></tr>
+<tr><td>Interchangeable algorithms</td><td>Strategy</td><td>Different alert thresholds for adults and children</td></tr>
+<tr><td>Undo, or logging actions</td><td>Command</td><td>Medication orders</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band zone" id="quiz"><div class="in">
+<h2>Self-test</h2>
+<p>Click the card or press Space to flip it. Arrow keys move between cards. Mark the ones you know, and the progress bar counts them.</p>
+<div class="fc">
+ <div class="face" id="face" tabindex="0" role="button" aria-live="polite"><span class="lbl" id="flbl">Question 1 of 1</span><span class="t" id="ftxt">Loading…</span></div>
+ <div class="ctl">
+  <button id="prev">Previous</button><button class="p" id="flip">Flip</button><button id="next">Next</button><button id="know">I know this</button><button id="shuf">Shuffle</button>
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div><span id="ptxt"></span>
+ </div>
+</div>
+</div></section>
+
+<script>
+{
+const P=[
+{id:"singleton",n:"Singleton",c:"Creational",x:1,i:"Ensure a class has only one instance and give a global point of access to it.",p:"Singleton: private static instance, private constructor, public static getInstance().",u:"Logger, configuration manager, database connection pool, print spooler.",e:"AlarmLog.getInstance().write(msg). Thread safety: use eager initialization or a synchronized getInstance(). Drawbacks: global state, harder to unit test."},
+{id:"abstractfactory",n:"Abstract Factory",c:"Creational",x:1,i:"Create families of related objects without naming their concrete classes.",p:"AbstractFactory, ConcreteFactory, AbstractProduct, ConcreteProduct, Client.",u:"A cross-platform GUI kit (WindowsFactory and MacFactory make matching Button, Menu and ScrollBar); database driver families.",e:"The client calls factory.createButton(). Swap the factory and the whole look changes consistently."},
+{id:"builder",n:"Builder",c:"Creational",x:1,i:"Build a complex object step by step, so the same process can produce different representations.",p:"Director, Builder (buildPartA/B, getResult), ConcreteBuilder, Product.",u:"A document converter (RTF to ASCII, TeX or HTML), meal or house builders, building SQL queries.",e:"director.construct(builder); then product = builder.getResult()."},
+{id:"composite",n:"Composite",c:"Structural",x:1,i:"Compose objects into tree structures of part-whole hierarchies, and treat single objects and groups the same way.",p:"Component (operation), Leaf, Composite (children, add, remove, getChild), Client.",u:"Shapes inside a picture, files and folders, GUI containers, org charts, a bill of materials.",e:"picture.draw() calls draw() on each child. A child can itself be a picture."},
+{id:"facade",n:"Facade",c:"Structural",x:1,i:"Give a unified, simplified interface to a set of interfaces in a subsystem.",p:"Facade, the subsystem classes, Client.",u:"Home theater watchMovie(), a compiler's compile(), an order-placement front door, a library checkout service.",e:"facade.checkout(patron, books) hides the Catalog, Loan, Shipping and Notification classes. Compare with Adapter: Facade simplifies many classes, Adapter converts one interface."},
+{id:"adapter",n:"Adapter",c:"Structural",x:1,i:"Convert the interface of a class into the interface clients expect, so incompatible classes can work together.",p:"Target, Adapter, Adaptee, Client. An object adapter wraps the adaptee; a class adapter inherits from it.",u:"A legacy payment API, a third-party sensor library, XML-to-JSON, Enumeration-to-Iterator.",e:"class PayPalAdapter implements PaymentGateway { pay(){ paypal.sendPayment(); } }"},
+{id:"decorator",n:"Decorator",c:"Structural",x:1,i:"Attach extra responsibilities to an object dynamically. A flexible alternative to subclassing.",p:"Component, ConcreteComponent, Decorator (has a Component and is a Component), ConcreteDecorator.",u:"Java I/O streams, coffee add-ons, GUI borders and scroll bars, adding logging or encryption to a stream.",e:"new BufferedReader(new FileReader(f)). Decorators can be stacked in any order."},
+{id:"proxy",n:"Proxy",c:"Structural",x:0,i:"Provide a surrogate or placeholder that controls access to another object.",p:"Subject, RealSubject, Proxy (same interface; holds the RealSubject).",u:"Remote proxy (an object on another machine), virtual proxy (lazy-loads a large image), protection proxy (access rights), smart reference.",e:"NurseStation talks to RemotePatientProxy, which forwards calls over the network."},
+{id:"state",n:"State",c:"Behavioral",x:1,i:"Let an object change its behavior when its internal state changes. It appears to change its class.",p:"Context (holds the current State and delegates to it), State interface, ConcreteStates (which can switch the context's state).",u:"Vending machine, TCP connection, document workflow (Draft, Review, Published), book status (Available, CheckedOut, Overdue), traffic light.",e:"machine.insertCoin() delegates to state.insertCoin(this). NoCoinState sets the state to HasCoinState. This removes big switch statements."},
+{id:"strategy",n:"Strategy",c:"Behavioral",x:1,i:"Define a family of algorithms, put each in its own class, and make them interchangeable.",p:"Context (holds a Strategy), Strategy interface, ConcreteStrategies.",u:"Sorting algorithms, payment methods, shipping cost, compression, AWT layout managers, route planning.",e:"cart.setPayment(new CreditCard()); cart.pay(). Compare with State: the structure is the same, but the client picks the strategy, while states switch themselves."},
+{id:"observer",n:"Observer",c:"Behavioral",x:1,i:"Define a one-to-many dependency so that when one object changes state, all its dependents are notified automatically.",p:"Subject (attach, detach, notify), Observer (update), ConcreteSubject, ConcreteObserver.",u:"Newsletter subscriptions, event listeners, spreadsheet charts, MVC views, patient vital-sign displays.",e:"patient.setHeartRate(130) calls notifyObservers(), and each display.update() redraws."},
+{id:"iterator",n:"Iterator",c:"Behavioral",x:1,i:"Access the elements of an aggregate one after another without exposing how it is stored.",p:"Iterator (hasNext, next), ConcreteIterator, Aggregate (createIterator), ConcreteAggregate.",u:"Java collections, traversing a composite, a paged result set, a playlist.",e:"Iterator<Shape> it = picture.iterator(); while(it.hasNext()) it.next().draw(g);"},
+{id:"visitor",n:"Visitor",c:"Behavioral",x:1,i:"Represent an operation on the elements of an object structure, so new operations can be added without changing the element classes.",p:"Visitor (visitA, visitB…), ConcreteVisitor, Element (accept(v)), ConcreteElement, ObjectStructure. Uses double dispatch.",u:"Compiler AST passes (type check, code generation), tax or price calculations over a product hierarchy, exporting a structure to several formats.",e:"node.accept(v) calls v.visitIfNode(this). Adding operations is easy; adding element types is hard."},
+{id:"memento",n:"Memento",c:"Behavioral",x:1,i:"Capture and store an object's internal state without breaking encapsulation, so it can be restored later.",p:"Originator (createMemento, restore), Memento (the snapshot), Caretaker (keeps mementos but never looks inside).",u:"Undo and redo, game save points, rolling back a transaction, a form draft.",e:"history.push(editor.save()); then editor.restore(history.pop())."},
+{id:"chain",n:"Chain of Responsibility",c:"Behavioral",x:0,i:"Pass a request along a chain of handlers until one of them handles it, so the sender doesn't need to know the receiver.",p:"Handler (successor, canHandle, handle), ConcreteHandlers, Client.",u:"Alarm escalation, expense approval levels, help desk tiers, GUI event bubbling, servlet filters.",e:"nurse.setSuccessor(doctor); nurse.handle(alarm). If the nurse can't handle it, the alarm goes to the doctor."},
+{id:"command",n:"Command",c:"Behavioral",x:0,i:"Wrap a request as an object, so you can queue it, log it, undo it or parameterize with it.",p:"Command (execute, undo), ConcreteCommand, Invoker, Receiver, Client.",u:"Menu and button actions, undo and redo stacks, job queues, macros, remote controls.",e:"button.setCommand(new SaveCommand(doc)); then button.click() calls cmd.execute()."},
+{id:"interpreter",n:"Interpreter",c:"Behavioral",x:0,i:"Define a grammar for a simple language and an interpreter that evaluates sentences in it.",p:"AbstractExpression (interpret(context)), TerminalExpression, NonterminalExpression (And, Or), Context.",u:"Alarm rules, regular expressions, simple query or calculator languages, business rules.",e:"new And(new Gt(\"HR\",120), new Lt(\"BP\",90)).interpret(patient)"},
+{id:"controller",n:"Controller",c:"GRASP",x:1,i:"Give the job of receiving and coordinating a system event to a non-UI object, the first object behind the UI layer.",p:"UI (sends events), then Controller (a use-case or facade controller), then domain objects.",u:"Every interactive application: button handlers, the C in MVC, use-case handlers such as CheckoutController.",e:"The GUI calls controller.actionPerformed(e), and the controller updates the model. Don't let one controller grow too large."}
+];
+const R=[
+["Decorator / Visitor","Both add behavior without changing existing classes (open-closed) and use delegation and polymorphism.","Decorator wraps one object at run time with the same interface (structural). Visitor adds new operations across a hierarchy of element types with double dispatch (behavioral).","Java I/O streams or GUI borders: wrapping one object. Visitor can't wrap a single object at run time.","A compiler AST with type check and code generation: an operation per node type. A decorator can't vary its behavior by element type across the tree."],
+["Memento / State","Both are behavioral, both deal with an object's state, and both move it into a separate object.","A memento is a passive data snapshot used to restore. A state object is active behavior used to change what the object does.","Undo in an editor: you need the old data back, not new behavior.","A vending machine or TCP connection: the same request behaves differently per state, with nothing to restore."],
+["Abstract Factory / Builder","Both are creational, hide concrete classes from the client, and give low coupling.","Abstract Factory makes families of products, each returned at once. Builder makes one complex product step by step and returns it at the end.","A cross-platform widget kit: the products must match as a family, and each one is simple.","A document converter or building a meal: one object built in parts, with no family."],
+["Strategy / Visitor","Both are behavioral, put algorithms in separate classes, and are open-closed.","Strategy is interchangeable algorithms for one task in one context. Visitor is many operations over many element types.","Choosing a sort algorithm or shipping method: no element hierarchy to visit.","Pricing and inventory over Chassis, Card and Disk: needs code for each type."],
+["State / Strategy","They have the same structure: a context delegates to an interface with concrete classes.","States switch themselves as the context changes. The client chooses the strategy, which rarely changes.","A traffic light: states move it through Red, Green and Yellow.","A payment method picked once at checkout."],
+["Adapter / Facade","Both are structural wrappers that hide other classes from the client.","Adapter converts one existing interface into the one clients expect. Facade defines a new, simpler interface over many classes.","Plugging a third-party sensor library into your interface.","One checkout() call over the catalog, loan and shipping classes."],
+["Decorator / Proxy","Both wrap an object with the same interface and forward calls to it.","A decorator adds responsibilities and can be stacked. A proxy controls access, by being remote, lazy or protective.","Adding scroll bars and borders to a window.","A remote patient object, or lazy-loading a large image."],
+["Composite / Decorator","Both use recursive composition: the wrapper is the same type as what it wraps.","Composite has many children and represents a part-whole tree. Decorator has one child and adds behavior.","A drawing made of shapes and groups of shapes.","Adding a border to a single shape."],
+["Controller / Observer","Both decouple: presentation from business logic, and event source from handlers. Both are variations of MVC.","Controller is GRASP and handles actor requests. Observer is a GoF behavioral pattern for notifying subscribers.","All interactive applications.","A newsletter subscription system."]
+];
+const Q=[
+["Draw the UML arrow for inheritance.","A solid line with a hollow triangle pointing at the parent class."],
+["Aggregation vs composition?","Aggregation is a hollow diamond: the parts can exist on their own.\nComposition is a filled diamond: the parts die with the whole."],
+["Realization arrow?","A dashed line with a hollow triangle pointing at the interface."],
+["Three GoF pattern families?","Creational, structural and behavioral."],
+["Intent of Singleton, and its three parts?","One instance with global access.\nA private static instance, a private constructor, and a public static getInstance()."],
+["Facade vs Adapter in one line?","Facade simplifies many classes behind a new interface.\nAdapter converts one interface into another that clients expect."],
+["Participants of Composite?","Component, Leaf, Composite (add, remove, getChild) and Client."],
+["What problem does State solve?","An object whose behavior depends on its state, which would otherwise need large if/switch statements. Each state becomes its own class."],
+["State vs Strategy?","The structure is the same. States switch themselves; the client chooses the strategy."],
+["Memento participants?","Originator, Memento and Caretaker. The caretaker stores mementos but never looks inside them."],
+["Why is Visitor bad when element types change often?","Every visitor needs a new visit method for each new element type."],
+["What is double dispatch?","element.accept(visitor) calls visitor.visitX(this), so the operation chosen depends on both the visitor type and the element type."],
+["Abstract Factory vs Builder in one line?","Abstract Factory: families of products, returned at once.\nBuilder: one complex product, built step by step."],
+["What does the Controller (GRASP) pattern say?","Give system events to a non-UI object that receives and coordinates them."],
+["What does Iterator hide?","The internal representation of the aggregate, such as an array, list or tree."],
+["Observer: what does the subject provide?","attach(), detach() and notify(). Observers implement update()."],
+["What starts and ends an expanded use case?","TUCBW (\"This use case begins when\") plus an actor action, and TUCEW (\"This use case ends when\") when the actor sees the result."],
+["Pre- vs postcondition?","A precondition must be true before the use case starts. A postcondition is true after it ends."],
+["The UI design steps after the expanded use case?","Identify the displays → draw layouts → specify interaction behavior (a state diagram) → prototype → evaluate."],
+["Pressman's three golden rules?","1. Place the user in control.\n2. Reduce the user's memory load.\n3. Make the interface consistent."],
+["The four UI design models?","User model, design model, mental model and implementation model."],
+["The five UX elements?","Strategy, scope, structure, skeleton and surface."],
+["Interface analysis focuses on which four things?","People, tasks, content and environment."],
+["What is a cognitive walkthrough?","Stakeholders play a persona and work through a scenario on a prototype."],
+["The Google design sprint phases?","Understand, Sketch, Decide, Prototype, Validate."],
+["The mobile development life cycle?","Inception, Design, Development, Stabilization, Deployment."],
+["Name four mobile design mistakes.","Kitchen sink, inconsistency, overdesigning, lack of speed. Also: verbiage, nonstandard interaction, help-and-FAQ-itis."],
+["The web design pyramid, bottom to top?","Component, architecture, navigation, content, aesthetic, interface."],
+["MVC: what does each part do?","The model holds content and logic, the view presents it, and the controller coordinates the model and the view."],
+["Which pattern fits alarm escalation from nurse to doctor to ER?","Chain of Responsibility."],
+["Which pattern lets displays on another machine read patient data?","Remote Proxy."],
+["Which pattern evaluates rules like \"HR > 120 AND BP < 90\"?","Interpreter."]
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("pcards").innerHTML=P.map(p=>`<article class="card" id="p-${p.id}"><h3>${esc(p.n)}</h3><span class="tag${p.x?" x":""}">${esc(p.c)}</span>${p.x?'<span class="tag">On the exam</span>':''}<dl><dt>Intent</dt><dd>${esc(p.i)}</dd><dt>Participants</dt><dd>${esc(p.p)}</dd><dt>Use when</dt><dd>${esc(p.u)}</dd><dt>Example</dt><dd>${esc(p.e)}</dd></dl></article>`).join("");
+document.getElementById("ptable").innerHTML=R.map(r=>`<tr><td><b>${esc(r[0])}</b></td>${r.slice(1).map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+
+let order=Q.map((_,i)=>i),k=0,back=false,known=new Set();
+try{const s=JSON.parse(localStorage.getItem("dpg-known")||"[]");s.forEach(i=>known.add(i))}catch(e){}
+const $=i=>document.getElementById(i);
+function save(){try{localStorage.setItem("dpg-known",JSON.stringify([...known]))}catch(e){}}
+function show(){const q=Q[order[k]];$("face").classList.toggle("back",back);$("flbl").textContent=(back?"Answer · ":"Question ")+(k+1)+" of "+Q.length+(known.has(order[k])?" · known":"");$("ftxt").textContent=back?q[1]:q[0];$("know").textContent=known.has(order[k])?"Unmark":"I know this";$("prog").style.width=(known.size/Q.length*100)+"%";$("ptxt").textContent=known.size+" / "+Q.length+" known"}
+function go(d){k=(k+d+Q.length)%Q.length;back=false;show()}
+$("face").onclick=()=>{back=!back;show()};
+$("face").onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();back=!back;show()}};
+$("flip").onclick=()=>{back=!back;show()};
+$("next").onclick=()=>go(1);$("prev").onclick=()=>go(-1);
+$("know").onclick=()=>{const i=order[k];known.has(i)?known.delete(i):known.add(i);save();show()};
+$("shuf").onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}k=0;back=false;show()};
+document.addEventListener("keydown",e=>{if(!$("quiz").contains(document.activeElement))return;if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
+show();
+$("cp").onclick=async()=>{try{await navigator.clipboard.writeText($("src").textContent);$("cp").textContent="Copied"}catch(e){$("cp").textContent="Select and copy"}setTimeout(()=>$("cp").textContent="Copy",1500)};
+}
+</script>
+</body>
+</html>
